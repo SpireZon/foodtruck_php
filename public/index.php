@@ -18,6 +18,12 @@ elseif ($action === 'sauvegarder_plat' && $_SERVER['REQUEST_METHOD'] === 'POST')
 elseif ($action === 'supprimer_plat' && isset($_GET['id'])) {
     $monCamion->retirerPlat($_GET['id']);
 } 
+elseif ($action === 'voir_plat' && isset($_GET['id'])) {
+    $monCamion->afficherDetail($_GET['id']);
+}
+elseif ($action === 'update_description' && isset($_GET['id']) && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    $monCamion->mettreAJourDescription($_GET['id'], $_POST['description']);
+}
 else {
     $monCamion->afficherMenu();
 }

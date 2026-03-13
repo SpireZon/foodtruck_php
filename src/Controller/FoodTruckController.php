@@ -36,10 +36,10 @@ class FoodTruckController {
     }
 
     public function retirerPlat($id) {
-    $this->catalogue->supprimerProduit($id);
-    header('Location: index.php');
-    exit;
-}
+        $this->catalogue->supprimerProduit($id);
+        header('Location: index.php');
+        exit;
+    }
 
     public function encaisser($idsChoisis) {
         $panier = [];
@@ -52,6 +52,24 @@ class FoodTruckController {
             }
         }
         $this->genererVue('receipt', ['articles' => $panier, 'total' => $total, 'titre' => 'Merci !']);
+    }
+
+    public function afficherDetail($id) {
+        $produit = $this->catalogue->trouverProduitParId($id);
+        if (!$produit) {
+            header('Location: index.php');
+            exit;
+        }
+        $this->genererVue('detail', [
+            'p' => $produit,
+            'titre' => 'Modifier ' . $produit->name
+        ]);
+    }
+    
+    public function mettreAJourDescription($id, $desc) {
+        $this->catalogue->modifierDescription($id, $desc);
+        header('Location: index.php'); 
+        exit;
     }
 
     private function genererVue($nomFichier, $donnees = []) {

@@ -30,5 +30,11 @@ class ProductRepository {
     public function supprimerProduit($id) {
     $req = $this->bdd->prepare("DELETE FROM products WHERE id = ?");
     return $req->execute([$id]);
+    }
+
+public function modifierDescription($id, $nouvelleDesc) {
+    $sql = "UPDATE products SET description = ? WHERE id = ?";
+    $requete = $this->bdd->prepare($sql);
+    return $requete->execute([$nouvelleDesc, $id]);
 }
 }
